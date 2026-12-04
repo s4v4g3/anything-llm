@@ -1,9 +1,9 @@
 #!groovy
 
-def registry_server = "registry.savage.zone"
-def registry_push_host = "registry-push.savage.zone"
+def registry_server = "harbor.savage.zone"
+def registry_push_host = "harbor.savage.zone"
 def registry_url = "https://" + registry_push_host
-def imageRepository = "anything-llm"
+def imageRepository = "library/anything-llm"
 
 @Library('pipeline_shared_libraries') _
 
@@ -42,7 +42,7 @@ pipeline {
                     } else if (status == 22) {
                         // image does not exist
                         def image = docker.build(imageBuildName, "-f docker/Dockerfile --progress plain .")
-                        docker.withRegistry(registry_url, 'jenkins-automation-nexus-credentials') {
+                        docker.withRegistry(registry_url, 'harbor-registry-credentials') {
                             image.push('latest')
                             image.push(env.GIT_HASH)
                         }
