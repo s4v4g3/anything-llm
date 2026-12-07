@@ -2190,9 +2190,7 @@
     js-tiktoken "^1.0.11"
 
 "@mintplex-labs/bree@^9.2.5":
-  version "9.2.5"
-  resolved "https://registry.npmjs.org/@mintplex-labs/bree/-/bree-9.2.5.tgz"
-  integrity sha512-AdwR1bd3O3bucazeh8Rfdmgauy0CXwqzUKURVwBx+MJkWAUqxiMc6qOaIqg7qcWEqXC4Bm0IzOlDPNLL0EFeRQ==
+  version "9.2.6"
   dependencies:
     "@breejs/later" "^4.2.0"
     boolean "^3.2.0"
