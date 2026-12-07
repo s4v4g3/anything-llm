@@ -2300,9 +2300,7 @@
   integrity sha512-GNJhABTtcmt9al/nqdJPycwFD46ww2+q2zwZzTjY0dFFwUAFRw9zszvEr9osyJRd9krRGy6hUDopWUg9fX7VVw==
 
 "@pinecone-database/pinecone@^2.0.1":
-  version "2.2.0"
-  resolved "https://registry.npmjs.org/@pinecone-database/pinecone/-/pinecone-2.2.0.tgz"
-  integrity sha512-qfVs9n5YyTmerIV1GE1u89xF1W3oFSF53STW68Oqyxey0dGq4775cCw8G5pnwoy872uqfh+tMRDME9bcWfinUw==
+  version "2.2.2"
   dependencies:
     "@sinclair/typebox" "^0.29.0"
     ajv "^8.12.0"
