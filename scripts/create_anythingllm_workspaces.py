@@ -36,7 +36,7 @@ class Workspace(BaseModel, extra="ignore"):
 
 class CreateWorkspaceResponse(BaseModel):
     workspace: Workspace
-    message: str
+    message: str | None = None
 
 
 class UpdateWorkspaceResponse(BaseModel):
@@ -62,6 +62,7 @@ class AnythingLLMClient(httpx.Client):
             },
         )
         response.raise_for_status()
+        print(response.json())
         return CreateWorkspaceResponse(**response.json())
 
     def update_workspace(self, slug: str, properties: dict) -> UpdateWorkspaceResponse:
@@ -113,7 +114,7 @@ class AnythingLLMClient(httpx.Client):
 def main():
     with open(pathlib.Path(__file__).parent / "taxonomies/default.yaml", "r") as f:
         taxonomy = yaml.safe_load(f)
-    client = AnythingLLMClient(api_key=os.getenv("API_KEY"))
+    client = AnythingLLMClient(api_key=os.getenv("API_KEY"), base_url=os.getenv("BASE_URL", "http://localhost:3001"))
     current_tree = client.get_workspace_hierarchy()
     for workspace in taxonomy["hierarchy"]:
         client.create_workspace_tree(workspace, current_tree)

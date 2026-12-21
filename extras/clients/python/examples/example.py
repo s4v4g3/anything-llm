@@ -12,7 +12,7 @@ import os
 
 def main():
     configuration = Configuration(
-        host="http://127.0.0.1:3001/api", access_token=os.getenv("API_KEY")
+        host=f"{os.getenv("BASE_URL", "http://127.0.0.1:3001")}/api", access_token=os.getenv("API_KEY")
     )
     api_client = ApiClient(configuration)
     workspace_api = WorkspacesApi(api_client)
